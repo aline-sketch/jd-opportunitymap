@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JD Brasil · Discovery Workshop · Phase 01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g900:#0f2010;--g800:#1a3a1c;--g700:#245526;--g600:#2d6b2f;--g500:#367C2B;
+  --g400:#4a9e3f;--g300:#7dc267;--g100:#c8e6c0;--g50:#edf7ea;
+  --y:#FFDE00;--yd:#e6c800;--ink:#0f2010;--muted:#5a6b5b;
+  --faint:#dbe8db;--surface:#f5faf4;--white:#ffffff;
+  --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+}
+html,body{height:100%;overflow:hidden;background:#111;display:flex;align-items:center;justify-content:center}
+.shell{width:100vw;height:100vh;font-family:var(--font);background:var(--white);display:flex;flex-direction:column;overflow:hidden}
+
+/* ── GLOBAL HEADER ── */
+.g-header{background:var(--g900);display:flex;align-items:stretch;flex-shrink:0;height:52px}
+.g-brand{display:flex;align-items:center;gap:12px;padding:0 22px;border-right:1px solid var(--g700);flex-shrink:0}
+.g-brand-mark{width:28px;height:28px;background:var(--y);border-radius:4px;display:flex;align-items:center;justify-content:center}
+.g-brand-mark svg{width:16px;height:16px}
+.g-brand-name{font-size:11px;font-weight:500;color:rgba(255,255,255,.5);letter-spacing:.12em;text-transform:uppercase}
+.g-nav{display:flex;align-items:stretch;flex:1}
+.g-nav-item{display:flex;align-items:center;gap:8px;padding:0 20px;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;border-right:1px solid var(--g800);user-select:none}
+.g-nav-item:hover{background:var(--g800)}
+.g-nav-item.active{border-bottom-color:var(--y);background:var(--g800)}
+.g-nav-num{font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.3);letter-spacing:.05em}
+.g-nav-label{font-size:12px;font-weight:500;color:rgba(255,255,255,.6)}
+.g-nav-item.active .g-nav-label{color:var(--white)}
+.g-nav-item.active .g-nav-num{color:var(--y)}
+.g-meta{display:flex;align-items:center;padding:0 22px;margin-left:auto}
+.g-phase{font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.35);letter-spacing:.08em}
+
+/* ── PAGES ── */
+.page{display:none;flex:1;flex-direction:column;overflow:hidden}
+.page.active{display:flex}
+
+/* ── HERO ── */
+.page-hero{background:var(--g800);padding:18px 26px;flex-shrink:0;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:3px solid var(--y)}
+.hero-eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:6px}
+.hero-title{font-size:20px;font-weight:300;color:var(--white);line-height:1.2}
+.hero-title strong{font-weight:500;color:var(--y)}
+.hero-sub{font-size:12px;color:rgba(255,255,255,.5);margin-top:5px;line-height:1.5}
+.hero-badge{background:var(--g700);border:1px solid var(--g500);border-radius:6px;padding:7px 16px;text-align:center;flex-shrink:0}
+.hero-badge-num{font-family:var(--mono);font-size:24px;font-weight:500;color:var(--y);display:block;line-height:1}
+.hero-badge-label{font-size:10px;color:rgba(255,255,255,.4);margin-top:2px}
+.hero-right{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.5)}
+
+/* ── BODY ── */
+.body{display:flex;flex:1;overflow:hidden}
+
+/* ── DARK SIDEBAR ── */
+.sidebar{width:220px;flex-shrink:0;background:var(--g900);display:flex;flex-direction:column}
+.sidebar-head{padding:20px 18px 14px;border-bottom:1px solid var(--g700)}
+.sidebar-section-label{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:8px}
+.sidebar-section-title{font-size:14px;font-weight:500;color:var(--white);line-height:1.3}
+.sidebar-section-sub{font-size:11px;color:rgba(255,255,255,.35);margin-top:4px;line-height:1.4}
+.sidebar-list{flex:1;padding:8px 0;overflow-y:auto}
+.s-item{display:flex;align-items:flex-start;gap:10px;width:100%;border:none;background:none;cursor:pointer;border-left:3px solid transparent;text-align:left;padding:10px 18px;transition:all .12s}
+.s-item:hover{background:var(--g800)}
+.s-item.active{background:var(--g800);border-left-color:var(--y)}
+.s-letter{font-family:var(--mono);font-size:18px;font-weight:500;color:rgba(255,255,255,.2);line-height:1.2;flex-shrink:0}
+.s-item.active .s-letter{color:var(--y)}
+.s-info{display:flex;flex-direction:column;gap:2px}
+.s-name{font-size:11px;font-weight:500;color:rgba(255,255,255,.5);line-height:1.35}
+.s-item.active .s-name{color:var(--white)}
+.s-count{font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.22)}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--white)}
+
+/* ── P1 FINDINGS ── */
+.findings-wrap{flex:1;overflow-y:auto}
+.f-row{display:flex;border-bottom:1px solid var(--faint);transition:background .1s}
+.f-row:hover{background:var(--surface)}
+.f-row:last-child{border-bottom:none}
+.f-num{flex-shrink:0;width:54px;padding:16px 0 16px 26px;font-family:var(--mono);font-size:11px;color:var(--g300);font-weight:500}
+.f-bar{width:3px;flex-shrink:0;background:var(--faint);margin:14px 18px 14px 0;border-radius:2px;transition:background .1s}
+.f-row:hover .f-bar{background:var(--g300)}
+.f-text{flex:1;padding:16px 26px 16px 0;font-size:13px;color:#2a3a2b;line-height:1.7}
+
+/* ── P2 OPPORTUNITIES ── */
+.opps-wrap{flex:1;overflow-y:auto}
+.o-row{display:flex;align-items:stretch;border-bottom:1px solid var(--faint);transition:background .1s}
+.o-row:last-child{border-bottom:none}
+.o-row:hover{background:var(--surface)}
+.o-left{flex:1;display:flex;gap:0;padding:18px 22px 18px 26px;align-items:flex-start}
+.o-num{font-family:var(--mono);font-size:11px;color:var(--g300);font-weight:500;min-width:30px;flex-shrink:0;padding-top:2px}
+.o-title{font-size:13px;font-weight:500;color:var(--ink);line-height:1.4;margin-bottom:4px}
+.o-desc{font-size:12px;color:var(--muted);line-height:1.65}
+.o-right{flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:10px;padding:18px 26px;border-left:1px solid var(--faint);min-width:130px}
+.stars-row{display:flex;gap:4px}
+.star{font-size:22px;cursor:pointer;color:var(--faint);transition:color .08s;user-select:none;line-height:1}
+.star.on{color:var(--yd)}
+.ns-btn{font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:4px;border:1px solid var(--faint);background:none;cursor:pointer;color:var(--muted);transition:all .12s}
+.ns-btn:hover{border-color:var(--g300);color:var(--g600)}
+.ns-btn.on{background:var(--g900);border-color:var(--g900);color:var(--y)}
+
+/* ── P3 PILOT SELECTION ── */
+.pilot-body{display:flex;flex:1;overflow:hidden}
+.dims-panel{width:320px;flex-shrink:0;overflow-y:auto;border-right:1px solid var(--faint)}
+.dims-head{padding:14px 18px 10px;border-bottom:1px solid var(--faint);background:var(--surface)}
+.dims-head-label{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.dims-head-sub{font-size:11px;color:var(--muted)}
+.dim-section{border-bottom:1px solid var(--faint)}
+.dim-section:last-child{border-bottom:none}
+.dim-title-row{padding:11px 18px 6px;display:flex;align-items:center;justify-content:space-between}
+.dim-name{font-size:11px;font-weight:500;color:var(--ink)}
+.dim-pill{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:3px;background:var(--g500);color:var(--y)}
+.dim-opts{display:flex;flex-direction:column;gap:4px;padding:0 18px 12px}
+.dim-opt{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-radius:7px;border:1px solid var(--faint);cursor:pointer;transition:all .12s;background:var(--white)}
+.dim-opt:hover{border-color:var(--g300);background:var(--g50)}
+.dim-opt.sel{border-color:var(--g500);background:var(--g50);border-width:1.5px}
+.dim-radio{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--faint);flex-shrink:0;margin-top:2px;transition:all .12s}
+.dim-opt.sel .dim-radio{background:var(--g500);border-color:var(--g500);box-shadow:inset 0 0 0 3px #fff}
+.dim-opt-label{font-size:12px;color:var(--ink);font-weight:500}
+.dim-opt-desc{font-size:10px;color:var(--muted);margin-top:1px;line-height:1.4}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0 18px 12px}
+.feat-opt{display:flex;align-items:flex-start;gap:7px;padding:7px 9px;border-radius:7px;border:1px solid var(--faint);cursor:pointer;transition:all .12s;background:var(--white)}
+.feat-opt:hover{border-color:var(--g300);background:var(--g50)}
+.feat-opt.sel{border-color:var(--g500);background:var(--g50)}
+.feat-cb{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--faint);flex-shrink:0;margin-top:1px;transition:all .12s;display:flex;align-items:center;justify-content:center}
+.feat-opt.sel .feat-cb{background:var(--g500);border-color:var(--g500)}
+.feat-opt.sel .feat-cb::after{content:'✓';font-size:7px;color:#fff;font-weight:500}
+.feat-label{font-size:11px;color:var(--ink);line-height:1.3}
+.reset-row{padding:10px 18px 14px}
+.reset-btn-sm{padding:6px 14px;border-radius:6px;border:1px solid var(--faint);background:none;font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .12s}
+.reset-btn-sm:hover{border-color:var(--g300);color:var(--g600)}
+/* right side of pilot — confirmation only */
+.pilot-confirm{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px;background:var(--surface);overflow-y:auto}
+.confirm-card{background:var(--white);border:1px solid var(--faint);border-radius:12px;padding:28px 32px;max-width:420px;width:100%;text-align:center}
+.confirm-icon{font-size:36px;margin-bottom:12px;opacity:.4}
+.confirm-title{font-size:16px;font-weight:500;color:var(--ink);margin-bottom:6px}
+.confirm-sub{font-size:12px;color:var(--muted);line-height:1.6}
+.profile-summary{background:var(--white);border:1px solid var(--faint);border-radius:12px;padding:20px 24px;max-width:420px;width:100%}
+.profile-summary-title{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.profile-row{display:flex;align-items:baseline;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid var(--faint)}
+.profile-row:last-child{border-bottom:none}
+.profile-key{font-size:11px;color:var(--muted)}
+.profile-val{font-size:12px;font-weight:500;color:var(--ink);text-align:right;max-width:240px}
+.profile-val.empty{color:var(--faint)}
+.go-btn{background:var(--g500);border:none;border-radius:8px;padding:10px 24px;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--y);cursor:pointer;transition:all .12s;margin-top:4px}
+.go-btn:hover{background:var(--g600)}
+
+/* ── P4 MAP ── */
+.map-page-scroll{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.map-full-viewport{height:calc(100vh - 140px);min-height:400px;flex-shrink:0;position:relative;display:flex;flex-direction:column}
+
+.ranking-sidebar{width:250px;flex-shrink:0;background:var(--g900);border-right:1px solid var(--g700);display:flex;flex-direction:column;overflow:hidden}
+.ranking-sidebar .ranking-head{padding:12px 14px 8px;border-bottom:1px solid var(--g700);flex-shrink:0}
+.ranking-sidebar .ranking-rows{padding:8px 16px 12px;display:flex;flex-direction:column;gap:5px}
+.ranking-sidebar .rank-row{padding:8px 10px;border-radius:7px;background:var(--g800);border:1px solid var(--g700);transition:border-color .12s}
+.ranking-sidebar 
+.map-col-unused{display:none}
+.map-wrap{flex:1;position:relative;overflow:hidden;background:var(--white);padding:24px 32px 44px 48px}
+.bubble{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .2s;transform:translate(-50%,-50%)}
+.bubble-inner{border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;width:100%;height:100%}
+.bubble-label{font-size:9px;font-weight:500;color:#fff;text-align:center;line-height:1.25;padding:0 3px;pointer-events:none}
+.bubble-score{font-family:var(--mono);font-size:8px;color:rgba(255,255,255,.75);margin-top:1px;pointer-events:none}
+.map-tooltip{position:absolute;background:var(--g900);border:1px solid var(--g700);border-radius:8px;padding:10px 14px;pointer-events:none;min-width:175px;z-index:10}
+.map-tooltip-name{font-size:12px;font-weight:500;color:var(--white);margin-bottom:3px}
+.map-tooltip-sub{font-size:10px;color:rgba(255,255,255,.45);margin-bottom:7px}
+.map-tooltip-row{display:flex;justify-content:space-between;gap:14px;margin-bottom:2px}
+.map-tooltip-key{font-size:10px;color:rgba(255,255,255,.4)}
+.map-tooltip-val{font-size:10px;font-weight:500;color:var(--y);font-family:var(--mono)}
+
+/* ranking section below map */
+.ranking-sidebar{width:260px;flex-shrink:0;background:var(--g900);border-right:1px solid var(--g700);display:flex;flex-direction:column;overflow:hidden}
+.ranking-head{padding:12px 14px 8px;border-bottom:1px solid var(--g700);flex-shrink:0}
+.ranking-head-label{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.ranking-head-sub{font-size:10px;color:rgba(255,255,255,.3)}
+.ranking-rows{padding:8px 16px 12px;display:flex;flex-direction:column;gap:5px}
+.rank-row{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:7px;background:var(--g800);border:1px solid var(--g700);transition:border-color .1s}
+
+.rank-num{font-family:var(--mono);font-size:10px;font-weight:500;color:rgba(255,255,255,.3);min-width:20px}
+
+.rank-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.rank-name{font-size:12px;font-weight:500;color:rgba(255,255,255,.7);flex:1}
+
+.rank-sub{font-size:10px;color:rgba(255,255,255,.3);font-family:var(--mono)}
+.rank-chips{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.rank-chip{font-size:9px;padding:1px 6px;border-radius:3px}
+.rank-chip.hit{background:rgba(55,124,43,.25);color:var(--g300);border:0.5px solid rgba(55,124,43,.4)}
+.rank-chip.miss{background:rgba(160,48,48,.15);color:#f09595;border:0.5px solid rgba(160,48,48,.3)}
+.rank-chip.na{background:rgba(255,255,255,.06);color:rgba(255,255,255,.25);border:0.5px solid rgba(255,255,255,.1)}
+.rank-bar-wrap{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.rank-bar-bg{width:60px;height:3px;background:rgba(255,255,255,.1);border-radius:2px}
+.rank-bar-fill{height:3px;border-radius:2px;background:var(--y);transition:width .4s}
+.rank-match{font-family:var(--mono);font-size:10px;color:var(--y);min-width:28px;text-align:right}
+
+.rank-best-tag{font-family:var(--mono);font-size:8px;font-weight:500;padding:2px 6px;border-radius:3px;background:var(--y);color:var(--g900);letter-spacing:.04em}
+.no-profile{padding:20px;text-align:center;font-size:11px;color:rgba(255,255,255,.3);font-style:italic}
+
+/* pilot opps strip */
+.pilot-strip{flex-shrink:0;border-top:1px solid var(--g700);background:var(--g900);padding:8px 20px;display:flex;align-items:center;gap:10px}
+.pilot-strip-label{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);flex-shrink:0}
+.pilot-strip-chips{display:flex;gap:5px;flex-wrap:wrap}
+.pilot-strip-chip{display:flex;align-items:center;gap:5px;background:var(--g800);border:1px solid var(--g600);border-radius:4px;padding:3px 9px}
+.pilot-strip-num{font-family:var(--mono);font-size:9px;color:var(--y)}
+.pilot-strip-title{font-size:10px;color:rgba(255,255,255,.65)}
+.no-pilot-strip{font-size:10px;color:rgba(255,255,255,.25)}
+
+/* ── RESULTS PAGE ── */
+.results-scroll{flex:1;overflow-y:auto;padding:32px 40px 48px}
+.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.res-card{background:var(--white);border:1px solid var(--faint);border-radius:12px;overflow:hidden}
+.res-card.full{grid-column:1/-1}
+.res-card-head{padding:16px 20px 12px;border-bottom:1px solid var(--faint);display:flex;align-items:center;justify-content:space-between}
+.res-card-label{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.res-card-count{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--g500)}
+.res-card-body{padding:16px 20px}
+.res-pilot-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--faint)}
+.res-pilot-item:last-child{border-bottom:none}
+.res-pilot-num{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--g500);min-width:22px;padding-top:2px}
+.res-pilot-stars{color:var(--yd);font-size:12px;letter-spacing:1px;margin-bottom:3px}
+.res-pilot-title{font-size:13px;font-weight:500;color:var(--ink);line-height:1.4}
+.res-next-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--faint)}
+.res-next-item:last-child{border-bottom:none}
+.res-next-num{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted);min-width:22px;padding-top:2px}
+.res-next-title{font-size:13px;color:var(--muted);line-height:1.4}
+.res-seg-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--faint)}
+.res-seg-item:last-child{border-bottom:none}
+.res-seg-rank{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted);min-width:24px}
+.res-seg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.res-seg-name{font-size:13px;font-weight:500;color:var(--ink);flex:1}
+.res-seg-sub{font-size:11px;color:var(--muted)}
+.res-seg-bar{flex:1;height:4px;background:var(--faint);border-radius:2px;margin:0 10px}
+.res-seg-fill{height:4px;border-radius:2px;background:var(--g500)}
+.res-seg-score{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--ink);min-width:32px;text-align:right}
+.res-empty{font-size:12px;color:var(--muted);padding:12px 0;line-height:1.6}
+.res-quad-tag{font-size:9px;font-family:var(--mono);padding:2px 8px;border-radius:4px;white-space:nowrap}
+.res-section-title{font-size:18px;font-weight:500;color:var(--ink);margin-bottom:6px}
+.res-section-sub{font-size:12px;color:var(--muted);margin-bottom:20px}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<div class="g-header">
+  <div class="g-brand">
+    <span class="g-brand-name" style="font-size:13px;font-weight:500;color:rgba(255,255,255,.85);letter-spacing:.06em">JOHN DEERE</span>
+  </div>
+  <div class="g-nav">
+    <div class="g-nav-item active" onclick="setPage('findings')"><span class="g-nav-num">01</span><span class="g-nav-label">Findings</span></div>
+    <div class="g-nav-item" onclick="setPage('opps')"><span class="g-nav-num">02</span><span class="g-nav-label">Opportunities</span></div>
+    <div class="g-nav-item" onclick="setPage('pilot')"><span class="g-nav-num">03</span><span class="g-nav-label">Segmentation Selection</span></div>
+    <div class="g-nav-item" onclick="setPage('map')"><span class="g-nav-num">04</span><span class="g-nav-label">Opportunity Map</span></div>
+    <div class="g-nav-item" onclick="setPage('results')"><span class="g-nav-num">05</span><span class="g-nav-label">Results</span></div>
+  </div>
+  <div class="g-meta"><span class="g-phase">Discovery · Brasil 2026</span></div>
+</div>
+
+<!-- P1 FINDINGS -->
+<div class="page active" id="page-findings">
+  <div class="page-hero">
+    <div>
+      <div class="hero-eyebrow">Phase 01 · Findings</div>
+      <div class="hero-title" id="f-hero-title"><strong>Operational</strong> design</div>
+      <div class="hero-sub" id="f-hero-sub">A structure built for machines, not technology</div>
+    </div>
+    <div class="hero-badge"><span class="hero-badge-num" id="f-count">14</span><span class="hero-badge-label">findings</span></div>
+  </div>
+  <div class="body">
+    <div class="sidebar">
+      <div class="sidebar-head">
+        <div class="sidebar-section-label">Findings by block</div>
+        <div class="sidebar-section-title">Phase 01 Analysis</div>
+        <div class="sidebar-section-sub">Navigate each thematic block</div>
+      </div>
+      <div class="sidebar-list" id="f-tabs"></div>
+    </div>
+    <div class="main"><div class="findings-wrap" id="f-list"></div></div>
+  </div>
+</div>
+
+<!-- P2 OPPORTUNITIES -->
+<div class="page" id="page-opps">
+  <div class="page-hero">
+    <div>
+      <div class="hero-eyebrow">Phase 01 · Opportunity Areas</div>
+      <div class="hero-title"><strong>Highest-leverage</strong> opportunities</div>
+      <div class="hero-sub">Score each area 1–5 and flag for next step. Results carry to the Opportunity Map.</div>
+    </div>
+    <div class="hero-badge"><span class="hero-badge-num">07</span><span class="hero-badge-label">areas</span></div>
+  </div>
+  <div class="opps-wrap" id="o-list"></div>
+</div>
+
+<!-- P3 PILOT SELECTION -->
+<div class="page" id="page-pilot">
+  <div class="page-hero">
+    <div>
+      <div class="hero-eyebrow">Phase 01 · Workshop Output</div>
+      <div class="hero-title"><strong>Segmentation</strong> selection</div>
+      <div class="hero-sub">Define the ideal customer profile dimension by dimension. Results appear in the Opportunity Map.</div>
+    </div>
+    <div class="hero-badge"><span class="hero-badge-num" id="p-dims-count">0/7</span><span class="hero-badge-label">dimensions defined</span></div>
+  </div>
+  <div class="pilot-body">
+    <div class="dims-panel">
+      <div class="dims-head">
+        <div class="dims-head-label">Ideal pilot customer profile</div>
+        <div class="dims-head-sub">Select one option per dimension</div>
+      </div>
+      <div id="dims-content"></div>
+      <div class="reset-row"><button class="reset-btn-sm" onclick="resetProfile()">Reset all</button></div>
+    </div>
+    <div class="pilot-confirm" id="pilot-confirm-panel"></div>
+  </div>
+</div>
+
+<!-- P4 OPPORTUNITY MAP -->
+<div class="page" id="page-map">
+  <div class="page-hero">
+    <div>
+      <div class="hero-eyebrow">Phase 01 · Output</div>
+      <div class="hero-title"><strong>Technology adoption</strong> opportunity map</div>
+    </div>
+    <div class="hero-right">
+      <div class="legend-item"><div style="width:12px;height:12px;border-radius:50%;background:#367C2B"></div>High fit</div>
+      <div class="legend-item"><div style="width:12px;height:12px;border-radius:50%;background:#7dc267"></div>Medium fit</div>
+      <div class="legend-item"><div style="width:12px;height:12px;border-radius:50%;background:#888780"></div>Low fit</div>
+      <div class="legend-item" style="margin-left:4px"><div style="width:18px;height:0;border-top:2px dashed #FFDE00;margin-right:5px"></div>Pilot zone</div>
+    </div>
+  </div>
+  <div class="map-page-scroll">
+    <div class="map-full-viewport">
+      <div class="map-wrap" id="map-wrap"></div>
+      <div class="pilot-strip" id="pilot-strip"></div>
+    </div>
+    <div class="ranking-below" id="ranking-section"></div>
+  </div>
+</div>
+
+<!-- P5 RESULTS -->
+<div class="page" id="page-results">
+  <div class="page-hero">
+    <div>
+      <div class="hero-eyebrow">Phase 01 · Workshop Output</div>
+      <div class="hero-title"><strong>Session</strong> results</div>
+      <div class="hero-sub">Summary of decisions made in this workshop session.</div>
+    </div>
+    <div class="hero-badge"><span class="hero-badge-num" id="res-date" style="font-size:13px;line-height:1.2"></span><span class="hero-badge-label">workshop output</span></div>
+  </div>
+  <div class="results-scroll" id="results-content"></div>
+</div>
+
+</div>
+
+<script>
+/* ═══════════ DATA ═══════════ */
+const FINDINGS=[
+{id:'A',name:'Operational design',sub:'A structure built for machines, not technology',items:['No single owner of the end-to-end current adoption touchpoints — responsibility is fragmented across teams.','Continue creation of new adoption areas inside JD without a clear objective, structure or KPIs — generates fragmentation and overlap.','Dealers receive fragmented demands from multiple JD areas (tech, marketing, factory) around technology adoption and utilization, with no single owner or clear priority signal.','JD\'s organizational structure was designed for hardware, not technology. Operations depends 100% on people, not systems. Technology lifecycle is treated like a machine lifecycle.','A few dealers are successfully charging for services related to technology adoption.','JD assumes and expects the dealer to have the CSC to work on tech adoption and only a few of them are actually using it for that.','When it comes to tech, Dealer functions as a transaction channel, not as an activation or ongoing service channel. For dealers, OpCenter is not necessarily seen as a sales argument.','The excellence achieved in equipment sales and maintenance at the dealer is the result of a great deal of hard work and dedication from everyone. It is necessary to understand that, for a change in technology at the dealer, strategic support is required.','A 30% annual dealer turnover and frequent role changes within JD ("dança das cadeiras") continuously erase accumulated knowledge.','The incentive system rewards connection, not adoption. A farmer can be connected and never open the app and the dealer\'s job is done. The gap between metric and outcome is where value disappears.','The licensing model is complex and difficult for the average farmer to understand.','SaaS Surprise destroys trust — discovering after purchase that features assumed to be included actually require an ongoing subscription/payment.','Ghost Login — the incentive around connected machines drives technicians to create accounts and passwords on behalf of customers just to meet connectivity targets.','Operators are treated as a problem and not an ally. The Operators are the ones using the technology in the field.']},
+{id:'B',name:'Onboarding & CX',sub:'Between purchase and usage, nobody shows up',items:['There is no E2E customer adoption and satisfaction journey. There are fragmented actions and touchpoints.','Technology setup and training happens along with the machine setup, not at time of actual use.','Training as an event, not a journey following machinery cycles. Software changes more frequently.','Account creation can be done without activating a paid license — there could be a gap of weeks or even months between setup / training and activation. No one guides first use.','The setup \'checks the box\' but doesn\'t develop engagement. The setup closes when the machine works and the tech is connected with the created organization in the OpCenter — not when Farm/Field is set up. Result: 63% of organizations have no Farm/Field structure configured.','No First Value Moment is designed or guided. The client\'s first contact with the technology is left to chance. No one in the chain is responsible for ensuring the client experiences concrete value in the first days of use. A negative first experience with technology creates a lasting impression that is incredibly hard to reverse.','Active licenses receive no follow-up throughout their lifecycle, only upon expiration.','Proactive support concentrated on large accounts only.','Users have no direct support during the most critical agronomic periods. When an operator has to choose between tech or their operations, tech always loses.','Users go to dealers CSC for customer support using WhatsApp. CSC teams sometimes don\'t have the answer.','Official customer support is 100% managed by people and through a website. Response might take days to come back.','Once dealers or users find someone knowledgeable, parallel support gets created. Real knowledge circulates in informal WhatsApp groups between operators and mechanics.','Communication does not account for size, region, crop type, technological maturity, role, or persona — and the ecosystem involves multiple distinct personas, each with different needs, contexts, and levels of technological readiness.','Low awareness of JD training platforms — clients and dealers don\'t know what exists.','Training content is static, linear, and theoretical — no interactive or contextual learning materials.','The operator learns alone in the field with no official support and likely using YouTube non-official videos.','All marketing & training materials and communication are highly technical, with a lot of English terms, full of acronyms and do not focus on the benefits — inaccessible for most farmers and operators.','Solinftec already operates with a strong onboarding process that includes in-field implementation and online customer support during the full agronomic cycle, turning this into a competitive differentiator.']},
+{id:'C',name:'Knowledge chain',sub:'The value proposition never lands',items:['Tech knowledge silos: Internal teams hold different understandings of how each technology works and actually delivers.','The scope of expertise JD expects from dealers (machinery, technology, and agronomy) is too broad to be mastered consistently, creating systematic knowledge gaps across the network.','The user base spans a wide range of education levels, yet training materials and support content are not adapted to reflect this diversity — leaving a significant portion of users without accessible resources.','Clients do not know what they can do with what they have already purchased — they carry unresolved problems that existing OpCenter features already solve.','Key platform features — Work Planner, JD Campus, Operation Center capabilities — are systematically unknown even among active users.']},
+{id:'D',name:'Metrics',sub:'What gets measured doesn\'t reflect real adoption',items:['Connected ≠ adopted ≠ in use. Connectivity only means that the machine transmits a signal and a documentation. It does not mean anyone opened OpCenter, configured an operation, or used a single feature. The current metric creates an illusion of success: a machine can appear connected with engaged hectares but OpCenter was never touched by the client.','Usage metrics hide the most critical gap. A machine can be connected and frequently used while the agronomic operation was never configured — making the technology functionally absent. The metric says "active"; the field says "empty."','No proactive alert exists for technology use. Expert Alert monitors machine health — hardware failures, DTCs, maintenance needs. There is no equivalent for a client who stopped using OpCenter or who never configured Farm/Field. The system detects when iron breaks.','Metrics are fragmented across JD internal areas. Each team measures with different references. Some areas hold the most consolidated view of adoption across the network, but that intelligence does not reach the dealer or the field. No one inside JD has a unified picture of whether a client went from connected to actually using.','Dealer data is fragmented across different systems with no unified view. DIG, CRM, StellarSupport, OpCenter, Expert Alert — each operates with its own logic. Tracking is manual. The dealer spends more time searching for data than analyzing it. No single dashboard shows who is using what at what level.','No segmentation by user persona, technological maturity, crop type, or region. The system cannot distinguish a first-time user from an advanced one. Without this, any intervention is generic and any measurement loses the granularity needed to drive meaningful action.','Engaged hectares data is static and aggregated. JD tracks totals but cannot see how many hectares are being lost vs. gained. New clients add while existing ones quietly drop off. No one knows if growth is masking churn.']}
+];
+
+const OPPS=[
+{num:1,title:'Definition of Roles and Responsibilities Across Technology JD Teams',desc:'Establish the right internal JD operational structure to support the new adoption journey and communication.',stars:0,next:false},
+{num:2,title:'Redefine dealer incentives and role related to tech',desc:'Define the dealer\'s role in the technology adoption journey and adapt the incentive program accordingly.',stars:0,next:false},
+{num:3,title:'Create Onboarding and First Value Moment',desc:'Design a structured onboarding experience for each persona and each technology that guides every customer to their first value moment at the right time.',stars:0,next:false},
+{num:4,title:'Develop a structured Customer Support',desc:'Design the full technology adoption journey ensuring the customer is never without guidance at the moments that determine whether technology gets used or abandoned.',stars:0,next:false},
+{num:5,title:'Redesign Communication and Content',desc:'Improve communication and content that speaks to each persona in the language of their role and their operation.',stars:0,next:false},
+{num:6,title:'Redefine Metrics — What Gets Measured',desc:'Indicators of success with metrics that reflect real technology use and engagement and value generation.',stars:0,next:false},
+{num:7,title:'Analyze Competitors Landscape',desc:'Understand what direct competitors are doing in the field, identify threats and opportunities.',stars:0,next:false},
+];
+
+const MAP_SEGS=[
+{id:'d3_sam',name:'D3 · SAM',sub:'Cerrado · >3,000 ha · Grains',region:'D3',crop:'Grains',account:'SAM',ha:'+3000',window:'6 opp',awareness:'High',features:['Operations Center','JDLink','Advanced Guidance','Basic Tech','Gen 5','SaaS / Annual license'],color:'#27500A'},
+{id:'d3_kam',name:'D3 · KAM',sub:'Cerrado · 2,000–3,000 ha · Grains',region:'D3',crop:'Grains',account:'KAM',ha:'2000–3000',window:'6 opp',awareness:'High',features:['Operations Center','JDLink','Advanced Guidance','Basic Tech','Gen 5','SaaS / Annual license'],color:'#367C2B'},
+{id:'d3_ret',name:'D3 · Retail',sub:'Cerrado · 1,000–2,000 ha · Grains',region:'D3',crop:'Grains',account:'Retail',ha:'1000–2000',window:'6 opp',awareness:'Medium',features:['Operations Center','JDLink','Basic Tech','Gen 4','SaaS / Annual license'],color:'#4a9e3f'},
+{id:'d2_cana',name:'D2 · SAM Cane',sub:'Southeast · >3,000 ha · Sugarcane',region:'D2',crop:'Sugarcane',account:'SAM',ha:'+3000',window:'2–3 opp',awareness:'Low',features:['Operations Center','JDLink','Advanced Guidance','Gen 5'],color:'#BA7517'},
+{id:'d2_kam',name:'D2 · KAM',sub:'Southeast/NE · 2,000–3,000 ha · Grains',region:'D2',crop:'Grains',account:'KAM',ha:'2000–3000',window:'6 opp',awareness:'Medium',features:['Operations Center','JDLink','Basic Tech','Advanced Guidance','Gen 4'],color:'#e6a020'},
+{id:'d1_ret',name:'D1 · Retail',sub:'South · 500–1,000 ha · Grains',region:'D1',crop:'Grains',account:'Retail',ha:'500–1000',window:'6 opp',awareness:'Low',features:['Operations Center','JDLink','Basic Tech','Gen 4','PUK — Precision Upgrade Kit'],color:'#185FA5'},
+{id:'d1_kam',name:'D1 · KAM',sub:'South · 1,000–2,000 ha · Grains',region:'D1',crop:'Grains',account:'KAM',ha:'1000–2000',window:'6 opp',awareness:'Medium',features:['Operations Center','JDLink','Basic Tech','Advanced Guidance','Gen 4','Gen 5'],color:'#378ADD'},
+{id:'d1_small',name:'D1 · Retail small',sub:'South · 0–500 ha · Grains',region:'D1',crop:'Grains',account:'Retail',ha:'0–500',window:'6 opp',awareness:'Low',features:['Basic Tech','JDLink','Gen 4','PUK — Precision Upgrade Kit'],color:'#888780'},
+];
+
+const DIMS=[
+{id:'region',name:'Region',field:'region',opts:[{val:'D3',label:'D3 — Center-West',desc:'Cerrado · MT, GO, MS · Most tech-mature'},{val:'D2',label:'D2 — Southeast / Northeast',desc:'SP, BA, MATOPIBA · Mixed crops · Cane dominant in SP'},{val:'D1',label:'D1 — South',desc:'PR, SC, RS · Grains · Highest sold-but-unused tech volume'}]},
+{id:'crop',name:'Crop',field:'crop',opts:[{val:'Grains',label:'Grains',desc:'Soy, corn, wheat · 6 touchpoints / 12 months · Double cropping'},{val:'Sugarcane',label:'Sugarcane',desc:'Usinas · 2–3 touchpoints · Solinftec competition · Complementarity angle'}]},
+{id:'account',name:'Account type',field:'account',opts:[{val:'SAM',label:'SAM — Strategic accounts',desc:'Large groups, usinas · JD direct visibility · Already well-supported'},{val:'KAM',label:'KAM / KEM — Key dealer accounts',desc:'Top 20 of dealer · CEM + PUC attention'},{val:'Retail',label:'Retail — Smaller producers',desc:'Largest volume of sold-but-unused tech · CEM-only contact · No structured activation'}]},
+{id:'ha',name:'Farm size (hectares)',field:'ha',opts:[{val:'0–500',label:'0–500 ha',desc:'Small producers · Retail · Entry-level tech'},{val:'500–1000',label:'500–1,000 ha',desc:'Medium producers · Retail / KAM boundary'},{val:'1000–2000',label:'1,000–2,000 ha',desc:'Medium-large · KAM territory · AutoPath buyers with low use'},{val:'2000–3000',label:'2,000–3,000 ha',desc:'Large · KAM / SAM boundary · Advanced Guidance opportunity'},{val:'+3000',label:'+3,000 ha',desc:'Very large / groups · SAM · Full tech stack purchased'}]},
+{id:'window',name:'Agricultural window of use (12 months)',field:'window',opts:[{val:'6 opp',label:'6 opportunities — 2 full crop cycles',desc:'Planting + spraying + harvesting × 2 · Best density for pilot'},{val:'2–3 opp',label:'2–3 opportunities — Sugarcane cycle',desc:'1–2 sprayings + harvest · Longer feedback loop'}]},
+{id:'awareness',name:'Technology awareness',field:'awareness',opts:[{val:'High',label:'High — Knows the platform',desc:'Uses OpCenter actively · Aware of Advanced Guidance'},{val:'Medium',label:'Medium — Partial awareness',desc:'Knows OpCenter exists · Not explored advanced features'},{val:'Low',label:'Low — Minimal awareness',desc:'Received login at delivery, never returned · Highest activation gap'}]},
+{id:'features',name:'Systems & features as engagement opportunity',field:'features',type:'multi',opts:[{val:'Operations Center',label:'Operations Center'},{val:'JDLink',label:'JDLink'},{val:'Basic Tech',label:'Basic Tech'},{val:'Advanced Guidance',label:'Advanced Guidance'},{val:'SaaS / Annual license',label:'SaaS / Annual license'},{val:'PUK — Precision Upgrade Kit',label:'PUK — Precision Upgrade Kit'},{val:'Gen 4',label:'Gen 4'},{val:'Gen 5',label:'Gen 5'},{val:'Gen 7',label:'Gen 7'}]},
+];
+
+/* ═══════════ STATE ═══════════ */
+let curPage='findings';
+let activeBlock=0;
+let hovStar={};
+let profile={};
+let mapHov=null;
+let mapTip={x:0,y:0};
+let selectedSeg=null;
+
+/* ═══════════ NAV ═══════════ */
+function setPage(p){
+  curPage=p;
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.g-nav-item').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  const idx={findings:0,opps:1,pilot:2,map:3,results:4}[p];
+  document.querySelectorAll('.g-nav-item')[idx].classList.add('active');
+  if(p==='findings')renderFindings();
+  if(p==='opps')renderOpps();
+  if(p==='pilot')renderPilot();
+  if(p==='map'){renderMapPage();}  // renderMapPage always rerenders ranking fresh
+  if(p==='results'){renderResults();}
+}
+
+/* ═══════════ P1 FINDINGS ═══════════ */
+function setBlock(i){activeBlock=i;renderFindings();}
+function renderFindings(){
+  const b=FINDINGS[activeBlock];
+  document.getElementById('f-hero-title').innerHTML=b.name.split(' ').map((w,i)=>i===0?`<strong>${w}</strong> `:w+' ').join('');
+  document.getElementById('f-hero-sub').textContent=b.sub;
+  document.getElementById('f-count').textContent=b.items.length;
+  document.getElementById('f-tabs').innerHTML=FINDINGS.map((f,i)=>`<button class="s-item${i===activeBlock?' active':''}" onclick="setBlock(${i})"><span class="s-letter">${f.id}</span><div class="s-info"><span class="s-name">${f.name}</span><span class="s-count">${f.items.length} findings</span></div></button>`).join('');
+  document.getElementById('f-list').innerHTML=b.items.map((t,i)=>`<div class="f-row"><div class="f-num">${String(i+1).padStart(2,'0')}</div><div class="f-bar"></div><div class="f-text">${t}</div></div>`).join('');
+}
+
+/* ═══════════ P2 OPPS ═══════════ */
+function starsHTML(i,cur){
+  return Array.from({length:5},(_,j)=>{
+    const n=j+1;
+    return `<span class="star${n<=cur?' on':''}" 
+      onmouseenter="this.parentNode.dataset.h=${n};renderStarsInline(${i})"
+      onmouseleave="this.parentNode.dataset.h=0;renderStarsInline(${i})"
+      onclick="setOS(${i},${n})">★</span>`;
+  }).join('');
+}
+function renderStarsInline(i){
+  const row=document.getElementById('osr-'+i);
+  if(!row)return;
+  const h=parseInt(row.dataset.h||0);
+  const cur=OPPS[i].stars;
+  const fill=h||cur;
+  Array.from(row.querySelectorAll('.star')).forEach((s,j)=>{
+    s.classList.toggle('on',j<fill);
+  });
+}
+function renderOpps(){
+  document.getElementById('o-list').innerHTML=OPPS.map((o,i)=>`<div class="o-row">
+<div class="o-left"><div class="o-num">${String(o.num).padStart(2,'0')}</div>
+<div><div class="o-title">${o.title}</div><div class="o-desc">${o.desc}</div></div></div>
+<div class="o-right">
+<div class="stars-row" id="osr-${i}" data-h="0">${starsHTML(i,OPPS[i].stars)}</div>
+<button class="ns-btn${o.next?' on':''}" onclick="toggleNS(${i})">${o.next?'Next step ✓':'Next step'}</button>
+</div></div>`).join('');
+}
+function setOS(i,v){
+  OPPS[i].stars=OPPS[i].stars===v?0:v;
+  // Re-render just this row's stars
+  const row=document.getElementById('osr-'+i);
+  if(row)row.innerHTML=starsHTML(i,OPPS[i].stars);
+  refreshMapRanking();
+}
+function hovOS(i,v){} // kept for compatibility
+function unhovOS(i){}  // kept for compatibility
+function toggleNS(i){OPPS[i].next=!OPPS[i].next;renderOpps();refreshMapRanking();}
+function pilotOpps(){return OPPS.filter(o=>!o.next&&o.stars>0);}
+
+/* ═══════════ P3 PILOT ═══════════ */
+function voteProfile(dimId,val,type){
+  if(type==='multi'){if(!profile[dimId])profile[dimId]=[];const i=profile[dimId].indexOf(val);i>=0?profile[dimId].splice(i,1):profile[dimId].push(val);}
+  else{profile[dimId]=profile[dimId]===val?null:val;}
+  renderPilot();
+}
+function resetProfile(){profile={};renderPilot();}
+function votedDims(){return DIMS.filter(d=>{const v=profile[d.id];return v&&(Array.isArray(v)?v.length>0:true);}).length;}
+
+function renderPilot(){
+  const vc=votedDims();
+  document.getElementById('p-dims-count').textContent=`${vc}/${DIMS.length}`;
+  document.getElementById('dims-content').innerHTML=DIMS.map(d=>{
+    const pv=profile[d.id];
+    const hasVal=pv&&(Array.isArray(pv)?pv.length>0:true);
+    const pillText=hasVal?(Array.isArray(pv)?pv.length+' selected':pv):'';
+    if(d.type==='multi'){
+      const sel=pv||[];
+      return`<div class="dim-section"><div class="dim-title-row"><div class="dim-name">${d.name}</div>${hasVal?`<span class="dim-pill">${pillText}</span>`:''}</div><div class="feat-grid">${d.opts.map(o=>`<div class="feat-opt${sel.includes(o.val)?' sel':''}" onclick="voteProfile('${d.id}','${o.val}','multi')"><div class="feat-cb"></div><div class="feat-label">${o.label}</div></div>`).join('')}</div></div>`;
+    }
+    return`<div class="dim-section"><div class="dim-title-row"><div class="dim-name">${d.name}</div>${hasVal?`<span class="dim-pill">${pillText}</span>`:''}</div><div class="dim-opts">${d.opts.map(o=>`<div class="dim-opt${pv===o.val?' sel':''}" onclick="voteProfile('${d.id}','${o.val}','single')"><div class="dim-radio"></div><div><div class="dim-opt-label">${o.label}</div><div class="dim-opt-desc">${o.desc}</div></div></div>`).join('')}</div></div>`;
+  }).join('');
+
+  const panel=document.getElementById('pilot-confirm-panel');
+  if(vc===0){
+    panel.innerHTML=`<div class="confirm-card"><div class="confirm-icon">◎</div><div class="confirm-title">Define the ideal pilot customer profile</div><div class="confirm-sub">Select options on the left, dimension by dimension. When you're done, the ranking will appear automatically in the Opportunity Map (page 04).</div></div>`;
+    return;
+  }
+  const profileRows=DIMS.map(d=>{
+    const v=profile[d.id];
+    const display=!v||(Array.isArray(v)&&v.length===0)?null:(Array.isArray(v)?v.join(', '):v);
+    return`<div class="profile-row"><span class="profile-key">${d.name}</span><span class="profile-val${display?'':' empty'}">${display||'—'}</span></div>`;
+  }).join('');
+  panel.innerHTML=`<div class="profile-summary"><div class="profile-summary-title">Selected profile · ${vc} of ${DIMS.length} dimensions defined</div>${profileRows}</div><div class="confirm-card" style="margin-top:0"><div class="confirm-title">Profile defined</div><div class="confirm-sub">The Opportunity Map will show the full ranking of all 8 segments against this profile.</div><button class="go-btn" onclick="setPage('map')">View results in Opportunity Map →</button></div>`;
+}
+
+/* ═══════════ SEGMENT MATCH ═══════════ */
+function dimWeight(dimId){
+  if(dimId==='account')return 3;
+  if(['crop','region','awareness'].includes(dimId))return 2;
+  return 1;
+}
+function matchScore(seg){
+  let hits=0,total=0;
+  DIMS.forEach(d=>{
+    const pv=profile[d.id];
+    if(!pv||(Array.isArray(pv)&&pv.length===0))return;
+    const w=dimWeight(d.id);
+    total+=w;
+    let matched=false;
+    if(d.type==='multi'){matched=(pv||[]).some(v=>seg.features.includes(v));}
+    else{matched=pv===seg[d.field]||pv===seg.window||pv===seg.awareness||pv===seg.ha;}
+    if(matched)hits+=w;
+  });
+  return{hits,total,pct:total>0?Math.round((hits/total)*100):0};
+}
+
+/* ═══════════ P4 MAP ═══════════ */
+let clickedSeg=null;
+
+function renderMapPage(){
+  const scored=[...MAP_SEGS].map(s=>({...s,...matchScore(s)})).sort((a,b)=>b.pct-a.pct);
+  buildMap(scored);
+  renderRanking(scored);
+  renderPilotStrip();
+}
+
+function buildMap(scored){
+  const wrap=document.getElementById('map-wrap');if(!wrap)return;
+  const W=wrap.offsetWidth,H=wrap.offsetHeight;
+  // padding: leave space for axis labels OUTSIDE the plot
+  const PL=56,PB=52,PT=16,PR=16;
+  const plotW=W-PL-PR,plotH=H-PT-PB;
+  let html='';
+  const hasProfile=votedDims()>0;
+
+  // Quadrant backgrounds
+  const quads=[
+    {x:0,y:0,w:.5,h:.5,bg:'rgba(255,252,240,.7)',label:'Untapped fit',lc:'#854F0B'},
+    {x:.5,y:0,w:.5,h:.5,bg:'rgba(234,243,222,.65)',label:'Priority pilot zone',lc:'#27500A'},
+    {x:0,y:.5,w:.5,h:.5,bg:'rgba(241,239,232,.55)',label:'Low priority',lc:'#888780'},
+    {x:.5,y:.5,w:.5,h:.5,bg:'rgba(230,241,251,.55)',label:'Low awareness · high potential',lc:'#185FA5'},
+  ];
+  quads.forEach(q=>{
+    const qx=PL+q.x*plotW,qy=PT+q.y*plotH;
+    html+=`<div style="position:absolute;left:${qx}px;top:${qy}px;width:${q.w*plotW}px;height:${q.h*plotH}px;background:${q.bg}"></div>`;
+    html+=`<div style="position:absolute;left:${qx+10}px;top:${qy+8}px;font-family:var(--mono);font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:${q.lc};opacity:.5;pointer-events:none;font-weight:500">${q.label}</div>`;
+  });
+
+  // Mid lines
+  html+=`<div style="position:absolute;left:${PL}px;top:${PT+plotH*.5}px;width:${plotW}px;height:0;border-top:1px dashed rgba(0,0,0,.08)"></div>`;
+  html+=`<div style="position:absolute;left:${PL+plotW*.5}px;top:${PT}px;width:0;height:${plotH}px;border-left:1px dashed rgba(0,0,0,.08)"></div>`;
+
+  // Pilot zone oval
+  const pzX=PL+plotW*.52,pzY=PT+plotH*.04,pzW=plotW*.45,pzH=plotH*.48;
+  html+=`<div style="position:absolute;left:${pzX}px;top:${pzY}px;width:${pzW}px;height:${pzH}px;border:2px dashed #FFDE00;border-radius:50%;background:rgba(255,222,0,.04);pointer-events:none"></div>`;
+  html+=`<div style="position:absolute;left:${pzX+pzW*.22}px;top:${pzY-11}px;font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.08em;color:#FFDE00;background:#0f2010;padding:2px 8px;border-radius:3px;pointer-events:none">PILOT ZONE</div>`;
+
+  // Axis lines
+  html+=`<div style="position:absolute;left:${PL}px;bottom:${PB}px;width:${plotW}px;height:1px;background:#dbe8db"></div>`;
+  html+=`<div style="position:absolute;left:${PL}px;top:${PT}px;width:1px;height:${plotH}px;background:#dbe8db"></div>`;
+  html+=`<div style="position:absolute;left:${PL+plotW+2}px;bottom:${PB-5}px;font-size:9px;color:#ccc">&#9658;</div>`;
+  html+=`<div style="position:absolute;left:${PL-5}px;top:${PT-1}px;font-size:9px;color:#ccc">&#9650;</div>`;
+
+  // Axis tick labels — fully OUTSIDE plot
+  html+=`<div style="position:absolute;left:${PL}px;bottom:${PB-18}px;font-family:var(--mono);font-size:9px;color:#aaa">Low</div>`;
+  html+=`<div style="position:absolute;right:${PR}px;bottom:${PB-18}px;font-family:var(--mono);font-size:9px;color:#aaa">High</div>`;
+  html+=`<div style="position:absolute;left:${PL-4}px;top:${PT}px;font-family:var(--mono);font-size:9px;color:#aaa;transform:translateX(-100%)">High</div>`;
+  html+=`<div style="position:absolute;left:${PL-4}px;bottom:${PB}px;font-family:var(--mono);font-size:9px;color:#aaa;transform:translateX(-100%)">Low</div>`;
+
+  // X axis label — below, outside
+  html+=`<div style="position:absolute;left:${PL+plotW/2}px;bottom:6px;transform:translateX(-50%);font-family:var(--mono);font-size:9px;color:#888;letter-spacing:.04em;white-space:nowrap">Profile match score (Segmentation Selection)</div>`;
+  // Y axis label — left, outside, rotated
+  html+=`<div style="position:absolute;left:10px;top:${PT+plotH/2}px;transform:translateY(-50%) rotate(-90deg);font-family:var(--mono);font-size:9px;color:#888;letter-spacing:.04em;white-space:nowrap">Activation readiness</div>`;
+
+  if(!hasProfile){
+    html+=`<div style="position:absolute;left:${PL}px;top:${PT}px;width:${plotW}px;height:${plotH}px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;pointer-events:none">
+<div style="font-size:13px;font-weight:500;color:#aaa">No profile selected yet</div>
+<div style="font-size:11px;color:#ccc;text-align:center;line-height:1.7">Go to <strong style="color:#FFDE00">Segmentation Selection (page 03)</strong><br>to define the ideal pilot customer profile.</div>
+</div>`;
+    wrap.innerHTML=html;return;
+  }
+
+  // === INDEPENDENT X and Y SCORING ===
+  // X = "who the customer is" — Region, Crop, Account type, Farm size
+  // Y = "how ready for tech activation" — Awareness, Window, Features
+  // This guarantees real spread on both axes even when overall pct is similar
+
+  const xDims=['region','crop','account','ha'];
+  const yDims=['awareness','window','features'];
+
+  // Same high-weight dims as matchScore
+  const HW_W=(d)=>d==='account'?3:['crop','region','awareness'].includes(d)?2:1;
+  scored.forEach(s=>{
+    let xH=0,xT=0,yH=0,yT=0;
+    xDims.forEach(dimId=>{
+      const d=DIMS.find(x=>x.id===dimId);if(!d)return;
+      const pv=profile[dimId];if(!pv||(Array.isArray(pv)&&!pv.length))return;
+      const w=HW_W(dimId);
+      xT+=w;
+      let hit=false;
+      if(d.type==='multi'){hit=(pv||[]).some(v=>s.features.includes(v));}
+      else{hit=pv===s[d.field]||pv===s.window||pv===s.awareness||pv===s.ha;}
+      if(hit)xH+=w;
+    });
+    yDims.forEach(dimId=>{
+      const d=DIMS.find(x=>x.id===dimId);if(!d)return;
+      const pv=profile[dimId];if(!pv||(Array.isArray(pv)&&!pv.length))return;
+      const w=HW_W(dimId);
+      yT+=w;
+      let hit=false;
+      if(d.type==='multi'){hit=(pv||[]).some(v=>s.features.includes(v));}
+      else{hit=pv===s[d.field]||pv===s.window||pv===s.awareness||pv===s.ha;}
+      if(hit)yH+=w;
+    });
+    s._x=xT>0?Math.round((xH/xT)*100):50;
+    s._y=yT>0?Math.round((yH/yT)*100):50;
+    // Unique offset per segment to break ties
+    const tb={'d3_sam':3,'d3_kam':1,'d3_ret':-2,'d2_cana':-4,'d2_kam':2,'d1_ret':4,'d1_kam':-1,'d1_small':-3};
+    s._x=Math.max(2,Math.min(98,s._x+(tb[s.id]||0)));
+    s._y=Math.max(2,Math.min(98,s._y+(tb[s.id]||0)*0.8));
+  });
+
+  // Bubble size: LARGE range — hits/total maps to radius 16–54
+  // 1/7 ≈ r16, 4/7 ≈ r35, 5/7 ≈ r42, 6/7 ≈ r48, 7/7 = r54
+  const minR=16,maxR=54;
+
+  const positions=scored.map(s=>{
+    const r=Math.round(minR+(s.hits/Math.max(s.total,1))*(maxR-minR));
+    return{
+      s,
+      bx:PL+(s._x/100)*plotW*0.84+plotW*0.08,
+      by:PT+((100-s._y)/100)*plotH*0.84+plotH*0.08,
+      r
+    };
+  });
+
+  // Force-spread: push overlapping bubbles apart, 150 passes
+  for(let pass=0;pass<150;pass++){
+    for(let i=0;i<positions.length;i++){
+      for(let j=i+1;j<positions.length;j++){
+        const a=positions[i],b=positions[j];
+        const dx=b.bx-a.bx,dy=b.by-a.by;
+        const dist=Math.sqrt(dx*dx+dy*dy)||0.01;
+        const minD=a.r+b.r+12;
+        if(dist<minD){
+          const push=(minD-dist)/2;
+          const nx=dx/dist,ny=dy/dist;
+          a.bx-=nx*push;a.by-=ny*push;
+          b.bx+=nx*push;b.by+=ny*push;
+        }
+      }
+    }
+    positions.forEach(p=>{
+      p.bx=Math.max(PL+p.r+4,Math.min(PL+plotW-p.r-4,p.bx));
+      p.by=Math.max(PT+p.r+4,Math.min(PT+plotH-p.r-4,p.by));
+    });
+  }
+
+  // Draw bubbles
+  positions.forEach(({s,bx,by,r})=>{
+    const isTop=scored[0].id===s.id&&s.pct>0;
+    const isClk=clickedSeg===s.id;
+    const hasClk=clickedSeg!==null;
+    const op=hasClk&&!isClk?0.1:1;
+    html+=`<div style="position:absolute;left:${bx}px;top:${by}px;width:${r*2}px;height:${r*2}px;border-radius:50%;opacity:${op};z-index:${isClk?6:2};transform:translate(-50%,-50%);cursor:pointer;transition:all .2s" onclick="clickBubble('${s.id}')">
+<div style="width:100%;height:100%;border-radius:50%;background:${s.color};border:${isClk?'3px solid #FFDE00':isTop?'2px solid rgba(255,222,0,.6)':'1.5px solid rgba(255,255,255,.2)'};display:flex;align-items:center;justify-content:center;flex-direction:column">
+<div style="font-size:${r>34?10:r>24?9:8}px;font-weight:500;color:#fff;text-align:center;line-height:1.2;padding:0 4px;pointer-events:none">${s.name.split(' ').slice(0,2).join('<br>')}</div>
+<div style="font-family:var(--mono);font-size:${r>28?9:8}px;color:rgba(255,255,255,.9);margin-top:1px;pointer-events:none">${s.hits}/${s.total}</div>
+</div></div>`;
+
+    if(isClk){
+      const q=getQuadrant(s,scored);
+      const panelW=172;
+      const px=bx+r+6>PL+plotW-panelW-6?bx-r-panelW-6:bx+r+6;
+      const py=Math.max(PT+4,Math.min(by-50,PT+plotH-140));
+      html+=`<div style="position:absolute;left:${px}px;top:${py}px;width:${panelW}px;background:#0f2010;border:1px solid #245526;border-radius:8px;padding:10px 12px;z-index:10;pointer-events:none">
+<div style="font-size:12px;font-weight:500;color:#fff;margin-bottom:2px">${s.name}</div>
+<div style="font-family:var(--mono);font-size:9px;color:rgba(255,255,255,.4);margin-bottom:8px">${s.sub}</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:10px;color:rgba(255,255,255,.4)">Match</span><span style="font-family:var(--mono);font-size:10px;color:#FFDE00">${s.hits}/${s.total} &bull; ${s.pct}%</span></div>
+<div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:10px;color:rgba(255,255,255,.4)">Quadrant</span><span style="font-size:9px;font-family:var(--mono);padding:1px 5px;border-radius:3px;background:${q.bg};color:${q.color}">${q.label}</span></div>
+<div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:10px;color:rgba(255,255,255,.4)">Region</span><span style="font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.7)">${s.region}</span></div>
+<div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:10px;color:rgba(255,255,255,.4)">Account</span><span style="font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.7)">${s.account}</span></div>
+<div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:10px;color:rgba(255,255,255,.4)">Crop</span><span style="font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.7)">${s.crop}</span></div>
+</div></div>`;
+    }
+  });
+
+  wrap.innerHTML=html;
+  wrap.onclick=function(e){if(e.target===wrap)clickBubble(null);};
+}
+function clickBubble(id){
+  clickedSeg=clickedSeg===id?null:id;
+  const sc=[...MAP_SEGS].map(s=>({...s,...matchScore(s)})).sort((a,b)=>b.pct-a.pct);
+  buildMap(sc);
+}
+
+
+function getQuadrant(s,sc){
+  const hX=(s._x||s.pct)>=50;
+  const hY=(s._y!==undefined?s._y:s.pct)>=50;
+  if(hX&&hY)return{label:'Priority pilot zone',color:'#27500A',bg:'#EAF3DE'};
+  if(!hX&&hY)return{label:'Untapped fit',color:'#854F0B',bg:'#FAEEDA'};
+  if(hX&&!hY)return{label:'Low awareness · high potential',color:'#185FA5',bg:'#E6F1FB'};
+  return{label:'Low priority',color:'#888780',bg:'#F1EFE8'};
+}
+
+function renderRanking(scored){
+  const el=document.getElementById('ranking-section');
+  if(!el)return;
+  const hasProfile=votedDims()>0;
+  // Always recompute pilotOpps fresh from OPPS state
+  const pilotList=OPPS.filter(o=>!o.next&&o.stars>0);
+
+  // Build pilot opps HTML — show stars + title, only starred non-next
+  const oppHTML=pilotList.length
+    ?pilotList.map(o=>`<div style="padding:10px 0;border-bottom:1px solid var(--faint)">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+<span style="font-family:var(--mono);font-size:11px;font-weight:500;color:var(--g500);min-width:22px">${String(o.num).padStart(2,'0')}</span>
+<span style="color:#e6c800;font-size:13px;letter-spacing:1px">${'★'.repeat(o.stars)}${'☆'.repeat(5-o.stars)}</span>
+</div>
+<div style="font-size:12px;font-weight:500;color:var(--ink);line-height:1.45;padding-left:30px">${o.title}</div>
+</div>`).join('')
+    :`<div style="font-size:12px;color:var(--muted);padding:12px 0;line-height:1.6">No opportunities selected for pilot yet.<br>Go to page 02, score with stars and do <strong>not</strong> mark as Next step.</div>`;
+
+  // Always render both columns — ranking shows "define profile" message if no profile
+
+  const rows=scored.map((s,i)=>{
+    const isTop=i===0&&s.pct>0;
+    const q=getQuadrant(s,scored);
+    const bestTag=isTop?`<span style="font-family:var(--mono);font-size:9px;font-weight:500;padding:2px 7px;border-radius:3px;background:var(--g50);color:var(--g600);border:1px solid var(--g100);margin-left:8px">Best match</span>`:'';
+    return `<div style="background:var(--white);border:1px solid ${isTop?'var(--g300)':'var(--faint)'};border-radius:10px;padding:14px 16px;${isTop?'border-width:1.5px':''}">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">
+<span style="font-family:var(--mono);font-size:11px;font-weight:500;color:${isTop?'var(--g500)':'var(--muted)'}">#${i+1}</span>
+<div style="width:10px;height:10px;border-radius:50%;background:${s.color};flex-shrink:0"></div>
+<span style="font-size:13px;font-weight:500;color:var(--ink)">${s.name}</span>${bestTag}
+</div>
+<div style="font-size:11px;color:var(--muted);margin-left:26px;margin-bottom:8px">${s.sub}</div>
+<div style="display:flex;align-items:center;gap:8px;margin-left:26px">
+<span style="font-size:9px;font-family:var(--mono);padding:2px 8px;border-radius:4px;white-space:nowrap;background:${q.bg};color:${q.color}">${q.label}</span>
+<div style="flex:1;height:4px;background:var(--faint);border-radius:2px"><div style="width:${s.pct}%;height:4px;border-radius:2px;background:var(--g500)"></div></div>
+<span style="font-family:var(--mono);font-size:11px;font-weight:500;color:var(--ink)">${s.hits}/${s.total}</span>
+</div>
+</div>`;
+  }).join('');
+
+  const pilotCount=pilotList.length;
+  el.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:300px">
+<div style="padding:28px 24px 28px 28px;border-right:1px solid var(--faint)">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px">
+<div style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Pilot opportunities</div>
+${pilotCount?`<span style="font-family:var(--mono);font-size:10px;color:var(--g500);font-weight:500">${pilotCount} selected</span>`:''}
+</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:14px">Starred in page 02 · not marked as Next step</div>
+${oppHTML}
+</div>
+<div style="padding:28px 28px 28px 24px">
+<div style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Segment ranking · profile match</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:14px">Based on Segmentation Selection · click bubbles on map</div>
+${hasProfile?`<div style="display:flex;flex-direction:column;gap:8px">${rows}</div>`:`<div style="font-size:12px;color:var(--muted);line-height:1.6;padding-top:8px">Define a profile in <strong>Segmentation Selection (page 03)</strong> to activate segment ranking.</div>`}
+</div>
+</div>`;
+}
+
+function renderPilotStrip(){
+  // pilot strip is now integrated into ranking — no separate strip needed
+  const el=document.getElementById('pilot-strip');
+  if(el)el.style.display='none';
+}
+
+
+function refreshMapRanking(){
+  // Only refresh if currently on map page and element exists
+  if(curPage!=='map')return;
+  const el=document.getElementById('ranking-section');
+  if(!el)return;
+  const sc=[...MAP_SEGS].map(s=>({...s,...matchScore(s)})).sort((a,b)=>b.pct-a.pct);
+  renderRanking(sc);
+}
+
+function renderResults(){
+  // Set date
+  const d=new Date();
+  const dateEl=document.getElementById('res-date');
+  if(dateEl)dateEl.textContent=d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+
+  const el=document.getElementById('results-content');
+  if(!el)return;
+
+  // Data
+  const pilotOppsData=OPPS.filter(o=>!o.next&&o.stars>0).sort((a,b)=>b.stars-a.stars);
+  const nextOppsData=OPPS.filter(o=>o.next).sort((a,b)=>b.stars-a.stars);
+  const scored=[...MAP_SEGS].map(s=>({...s,...matchScore(s)})).sort((a,b)=>b.pct-a.pct);
+  const topSeg=scored[0];
+  const hasProfile=votedDims()>0;
+
+  // Pilot opps card
+  const pilotOppsHTML=pilotOppsData.length
+    ?pilotOppsData.map(o=>`<div class="res-pilot-item">
+<div class="res-pilot-num">${String(o.num).padStart(2,'0')}</div>
+<div>
+<div class="res-pilot-stars">${'★'.repeat(o.stars)}${'☆'.repeat(5-o.stars)}</div>
+<div class="res-pilot-title">${o.title}</div>
+</div>
+</div>`).join('')
+    :`<div class="res-empty">No opportunities scored yet.<br>Go to <strong>page 02</strong>, score with stars and do not mark as Next step.</div>`;
+
+  // Next step opps card
+  const nextOppsHTML=nextOppsData.length
+    ?nextOppsData.map(o=>`<div class="res-next-item">
+<div class="res-next-num">${String(o.num).padStart(2,'0')}</div>
+<div>
+${o.stars>0?`<div style="color:var(--muted);font-size:11px;margin-bottom:2px">${'★'.repeat(o.stars)}${'☆'.repeat(5-o.stars)}</div>`:''}
+<div class="res-next-title">${o.title}</div>
+</div>
+</div>`).join('')
+    :`<div class="res-empty">No opportunities marked as Next step.</div>`;
+
+  // Segment ranking card
+  const segHTML=hasProfile
+    ?scored.map((s,i)=>{
+      const q=getQuadrant(s,scored);
+      const isTop=i===0&&s.pct>0;
+      return `<div class="res-seg-item">
+<span class="res-seg-rank">#${i+1}</span>
+<div class="res-seg-dot" style="background:${s.color}"></div>
+<div style="flex:1;min-width:0">
+<div class="res-seg-name">${s.name}${isTop?`<span style="font-family:var(--mono);font-size:9px;padding:1px 6px;border-radius:3px;background:var(--g50);color:var(--g600);border:1px solid var(--g100);margin-left:8px">Best match</span>`:''}</div>
+<div class="res-seg-sub">${s.sub}</div>
+</div>
+<span style="font-size:9px;font-family:var(--mono);padding:2px 7px;border-radius:4px;white-space:nowrap;background:${q.bg};color:${q.color};margin-right:8px">${q.label}</span>
+<div class="res-seg-bar"><div class="res-seg-fill" style="width:${s.pct}%"></div></div>
+<span class="res-seg-score">${s.hits}/${s.total}</span>
+</div>`;
+    }).join('')
+    :`<div class="res-empty">Define a profile in <strong>Segmentation Selection (page 03)</strong> to see segment ranking.</div>`;
+
+  el.innerHTML=`
+<div class="res-section-title">Workshop session summary</div>
+<div class="res-section-sub">John Deere Brasil · Discovery Phase 01 · ${d.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'})}</div>
+
+<div class="results-grid">
+
+  <!-- PILOT OPPORTUNITIES -->
+  <div class="res-card">
+    <div class="res-card-head">
+      <span class="res-card-label">Pilot opportunities</span>
+      ${pilotOppsData.length?`<span class="res-card-count">${pilotOppsData.length} selected</span>`:''}
+    </div>
+    <div class="res-card-body">${pilotOppsHTML}</div>
+  </div>
+
+  <!-- NEXT STEP OPPORTUNITIES -->
+  <div class="res-card">
+    <div class="res-card-head">
+      <span class="res-card-label">Next step · second moment</span>
+      ${nextOppsData.length?`<span class="res-card-count">${nextOppsData.length} deferred</span>`:''}
+    </div>
+    <div class="res-card-body">${nextOppsHTML}</div>
+  </div>
+
+  <!-- SEGMENT RANKING — full width -->
+  <div class="res-card full">
+    <div class="res-card-head">
+      <span class="res-card-label">Customer segment ranking · profile match</span>
+      ${hasProfile?`<span class="res-card-count">Scored by Segmentation Selection</span>`:''}
+    </div>
+    <div class="res-card-body">${segHTML}</div>
+  </div>
+
+</div>`;
+}
+
+
+/* ═══════════ INIT ═══════════ */
+renderFindings();renderOpps();renderPilot();
+window.addEventListener('resize',()=>{if(curPage==='map'){const sc=[...MAP_SEGS].map(s=>({...s,...matchScore(s)})).sort((a,b)=>b.pct-a.pct);buildMap(sc);}});
+</script>
+</body>
+</html>
